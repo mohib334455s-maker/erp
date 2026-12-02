@@ -18,7 +18,8 @@ export default async function Dashboard() {
   const stock = await stockByProduct();
   const nets = await partyNets();
   const [pur] = await q<{ v: number }>(sql`select coalesce(sum(goods_afn),0)::float8 v from purchases where status='active'`);
-  const [exp] = await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from expenses where status='active' and date >= ${monthStart()}`);
+  const [expRow] = await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from expenses where status='active' and date >= ${monthStart()}`);
+  const expV = expRow?.v ?? 0;
   const revenue = -(bal(b, "4000") + bal(b, "4100") + bal(b, "4200"));
   const net = -b.filter((x) => x.type === "revenue" || x.type === "expense").reduce((a, x) => a + (x.debit - x.credit), 0);
   const assets = b.filter((x) => x.type === "asset").reduce((a, x) => a + (x.debit - x.credit), 0);
@@ -70,9 +71,9 @@ export default async function Dashboard() {
         <p className="dash-section-title">{t("dash.sectionFinance")}</p>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <DashStat icon="sales" tone="teal" label={t("dash.sales")} value={revenue} />
-          <DashStat icon="purchases" tone="navy" label={t("dash.purchases")} value={pur.v} />
+          <DashStat icon="purchases" tone="navy" label={t("dash.purchases")} value={pur?.v ?? 0} />
           <DashStat icon="profit" tone={net >= 0 ? "green" : "red"} label={t("dash.netProfit")} value={net} />
-          <DashStat icon="expenses" tone="red" label={t("dash.monthExpenses")} value={exp.v} />
+          <DashStat icon="expenses" tone="red" label={t("dash.monthExpenses")} value={expV} />
           <DashStat icon="cash" tone="green" label={t("dash.cash")} value={cash} />
           <DashStat icon="capital" tone="navy" label={t("dash.capital")} value={assets - liabilities} />
           <DashStat icon="creditors" tone="red" label={t("dash.creditors")} value={creditors} />

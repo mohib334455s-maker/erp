@@ -29,8 +29,8 @@ export default async function PartnersPage({ searchParams }: { searchParams: Pro
   const kinds = await q(sql`
     select di.kind, coalesce(sum(di.amount),0)::float8 amount from distribution_items di join distributions d on d.id=di.dist_id where d.status='final' group by di.kind`);
   const kindSum = (k: string) => kinds.find((x) => x.kind === k)?.amount ?? 0;
-  const charityPaid = (await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from partner_tx where kind='charity_payment' and status='active'`))[0].v;
-  const capitalIn = (await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from partner_tx where kind='capital_in' and status='active'`))[0].v;
+  const charityPaid = (await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from partner_tx where kind='charity_payment' and status='active'`))[0]?.v ?? 0;
+  const capitalIn = (await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from partner_tx where kind='capital_in' and status='active'`))[0]?.v ?? 0;
 
   const periodProfit = await netProfit(from, to);
   const undistributed = Math.round(((await netProfit("0001-01-01", to)) - (await distributedTotal())) * 100) / 100;

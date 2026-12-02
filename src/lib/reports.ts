@@ -305,7 +305,7 @@ export async function buildReport(type: string, f: Filters, t: T, lang: string):
     case "ledger": {
       const code = f.account || "1010";
       const [acc] = await q<{ id: number; name: string; name_en: string; type: string }>(sql`select id, name, name_en, type from accounts where code=${code}`);
-      const open = (await q<{ v: number }>(sql`select coalesce(sum(l.debit-l.credit),0)::float8 v from journal_lines l join journal_entries e on e.id=l.entry_id where l.account_id=${acc?.id ?? 0} and e.date < ${from}`))[0].v;
+      const open = (await q<{ v: number }>(sql`select coalesce(sum(l.debit-l.credit),0)::float8 v from journal_lines l join journal_entries e on e.id=l.entry_id where l.account_id=${acc?.id ?? 0} and e.date < ${from}`))[0]?.v ?? 0;
       const lines = await q(sql`
         select l.id, e.date, e.doc_no, e.memo, l.debit, l.credit, coalesce(p.name,'') party from journal_lines l join journal_entries e on e.id=l.entry_id
         left join parties p on p.id=l.party_id where l.account_id=${acc?.id ?? 0} and e.date >= ${from} and e.date <= ${to} order by e.date, e.id, l.id`);

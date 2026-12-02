@@ -9,6 +9,7 @@ import * as s from "@/db/schema";
 import { AppError, type Tx } from "./ledger";
 import { canRead, canWrite, type Lang, type Mod } from "./fmt";
 import { DICT } from "./dict";
+import { isFrontendOnly, PREVIEW_SETTINGS, PREVIEW_USER } from "./frontend-only";
 
 export type User = { id: number; username: string; name: string; role: string };
 export type Res<T = unknown> = { ok: true; data: T } | { ok: false; error: string; detail?: string };
@@ -29,6 +30,7 @@ export function verifyPassword(pw: string, stored: string) {
 const sha = (t: string) => crypto.createHash("sha256").update(t).digest("hex");
 
 export async function startSession(userId: number) {
+  if (isFrontendOnly()) return;
   const token = crypto.randomBytes(32).toString("hex");
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 14);
   await db.insert(s.sessions).values({ id: sha(token), userId, expiresAt });
@@ -37,6 +39,10 @@ export async function startSession(userId: number) {
   });
 }
 export async function endSession() {
+  if (isFrontendOnly()) {
+    (await cookies()).delete("sid");
+    return;
+  }
   const jar = await cookies();
   const t = jar.get("sid")?.value;
   if (t) await db.delete(s.sessions).where(eq(s.sessions.id, sha(t)));
@@ -44,6 +50,7 @@ export async function endSession() {
 }
 
 export const getUser = cache(async (): Promise<User | null> => {
+  if (isFrontendOnly()) return PREVIEW_USER;
   const t = (await cookies()).get("sid")?.value;
   if (!t) return null;
   const r = await db
@@ -84,6 +91,7 @@ export async function getT() {
 
 /* ───────── guarded actions ───────── */
 export async function audit(u: { id: number; name: string } | null, action: string, detail?: unknown) {
+  if (isFrontendOnly()) return;
   await db.insert(s.auditLog).values({
     userId: u?.id ?? null, userName: u?.name ?? null, action, details: detail === undefined ? null : JSON.stringify(detail).slice(0, 2000),
   });
@@ -113,12 +121,14 @@ export async function tx<T>(fn: (t: Tx) => Promise<T>) {
 
 /* ───────── query helpers ───────── */
 export async function q<T = Record<string, any>>(query: SQL): Promise<T[]> {
+  if (isFrontendOnly()) return [];
   const r = await db.execute(query);
   return r.rows as T[];
 }
 export const rawSql = sql;
 
 export async function getSettings() {
+  if (isFrontendOnly()) return { ...PREVIEW_SETTINGS };
   const rows = await db.select().from(s.settings);
   return Object.fromEntries(rows.map((r) => [r.key, r.value])) as Record<string, string>;
 }

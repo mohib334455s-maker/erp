@@ -80,7 +80,9 @@ Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Run `db:push` and `migrat
 
 5. Redeploy on Vercel.
 
-The build no longer needs `DATABASE_URL` at compile time, but the **running app** will fail on requests until `DATABASE_URL` is set and tables exist.
+The build no longer needs `DATABASE_URL` at compile time.
+
+**UI-only deploy:** If you omit `DATABASE_URL`, the app runs in **preview mode** (dashboard and menus open with empty data; a banner explains that saving needs a database). Add `DATABASE_URL` when you want a full system.
 
 ## Useful scripts
 

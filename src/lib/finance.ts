@@ -9,12 +9,12 @@ export async function netProfit(from: string, to: string) {
     join accounts a on a.id = l.account_id
     join journal_entries e on e.id = l.entry_id
     where a.type in ('revenue','expense') and e.date >= ${from} and e.date <= ${to}`);
-  return Math.round(r[0].v * 100) / 100;
+  return Math.round((r[0]?.v ?? 0) * 100) / 100;
 }
 
 export async function distributedTotal() {
   const r = await q<{ v: number }>(sql`select coalesce(sum(amount),0)::float8 v from distributions where status='final'`);
-  return r[0].v;
+  return r[0]?.v ?? 0;
 }
 
 export async function splitSetFor(date: string) {

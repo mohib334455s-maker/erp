@@ -37,8 +37,8 @@ const QUICK = [
 ];
 
 export default function Shell({
-  user, allowed, biz, children,
-}: { user: { name: string; role: string }; allowed: string[]; biz: string; children: ReactNode }) {
+  user, allowed, biz, children, preview,
+}: { user: { name: string; role: string }; allowed: string[]; biz: string; children: ReactNode; preview?: boolean }) {
   const t = useT();
   const lang = useLang();
   const path = usePathname();
@@ -125,7 +125,14 @@ export default function Shell({
         </button>
       </header>
 
-      <main className={`shell-main px-4 pb-28 pt-5 md:px-8 md:pb-10 md:pt-7 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>{children}</main>
+      <main className={`shell-main px-4 pb-28 pt-5 md:px-8 md:pb-10 md:pt-7 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
+        {preview && (
+          <div className="no-print mb-4 rounded-xl border border-amber-500/40 bg-[color-mix(in_srgb,var(--app-surface)_88%,#b45309_12%)] px-4 py-2.5 text-center text-sm text-[var(--app-ink)]">
+            {t("preview.banner")}
+          </div>
+        )}
+        {children}
+      </main>
 
       <nav className="shell-bottom fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 pb-[env(safe-area-inset-bottom)] md:hidden">
         {bottom.slice(0, 2).map((n) => <BItem key={n.href} n={n} active={active(n.href)} label={t("nav." + n.mod)} />)}
