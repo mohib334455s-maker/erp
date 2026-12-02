@@ -63,6 +63,25 @@ npm run start
 
 Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Run `db:push` and `migrate:gaps` once against the production database before go-live.
 
+### Deploy on Vercel
+
+1. Import the GitHub repo `mohib334455s-maker/erp` (Framework: **Next.js**).
+2. Add a hosted PostgreSQL (e.g. [Neon](https://neon.tech), Supabase, or Vercel Postgres).
+3. In the Vercel project → **Settings → Environment Variables**, add:
+   - `DATABASE_URL` = your Postgres connection string (must be **SSL** for cloud hosts, e.g. `?sslmode=require`).
+   - Apply to **Production**, **Preview**, and **Development**.
+4. On your PC (once), with that same `DATABASE_URL` in `.env`:
+
+   ```bash
+   npm run db:push
+   npm run migrate:gaps
+   npm run ensure:split
+   ```
+
+5. Redeploy on Vercel.
+
+The build no longer needs `DATABASE_URL` at compile time, but the **running app** will fail on requests until `DATABASE_URL` is set and tables exist.
+
 ## Useful scripts
 
 | Command | Purpose |
