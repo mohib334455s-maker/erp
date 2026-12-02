@@ -1,0 +1,29 @@
+# dependencies & build
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# local data
+backups/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# drizzle local
+.drizzle/
+
+# python
+__pycache__/
+*.pyc
