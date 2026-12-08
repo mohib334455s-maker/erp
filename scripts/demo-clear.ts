@@ -63,6 +63,8 @@ export async function clearDemoData() {
     await tx.execute(sql`delete from shipments where notes = 'نمایشی'`);
     await tx.execute(sql`delete from freight_rates where product_id in ${dmProd}`);
     await tx.execute(sql`delete from products where code like 'DM-%'`);
+    await tx.execute(sql`delete from partner_tx where idem_key like 'demo-partner-%'`);
+    await tx.execute(sql`delete from partners where name like 'دمو-%'`);
     await tx.execute(sql`delete from parties where notes = 'نمایشی'`);
 
     for (const name of DEMO_CATS) {

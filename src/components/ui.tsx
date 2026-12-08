@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useT } from "./Lang";
 import { fmt } from "@/lib/fmt";
+import { SolidIcon } from "./filled-icon";
 import type { Res } from "@/lib/server";
 
 export function BrandMark({ className = "h-9 w-9", onDark }: { className?: string; onDark?: boolean }) {
@@ -96,6 +97,20 @@ export function EntityTile({
   );
 }
 
+export function WelcomeHero({ name, dateLabel, children }: { name: string; dateLabel: string; children?: ReactNode }) {
+  const t = useT();
+  return (
+    <div className="dash-welcome-card mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="min-w-0">
+        <p className="text-xs font-semibold tracking-wide text-sky-600">{dateLabel}</p>
+        <h2 className="mt-1 text-xl font-bold text-[var(--app-ink)] md:text-2xl">{t("dash.welcome").replace("{name}", name)}</h2>
+        <p className="mt-1 text-sm text-[var(--app-mute)]">{t("dash.welcomeSub")}</p>
+      </div>
+      {children ? <div className="flex flex-wrap gap-2">{children}</div> : null}
+    </div>
+  );
+}
+
 export function PageHeader({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   return (
     <div className="page-head no-print flex flex-wrap items-center justify-between gap-3">
@@ -147,15 +162,15 @@ export function Stat({ label, value, sub, tone = "navy", money = true, fill }: {
   );
 }
 
-const ICON_BG: Record<string, string> = {
-  navy: "bg-gradient-to-br from-sky-600 to-sky-800",
-  teal: "bg-gradient-to-br from-sky-400 to-sky-600",
-  gold: "bg-gradient-to-br from-sky-300 to-sky-500",
-  sky: "bg-gradient-to-br from-sky-400 to-sky-600",
-  green: "bg-emerald-600",
-  red: "bg-red-600",
-  sand: "bg-[#9a8260]",
-  amber: "bg-amber-600",
+const ICON_SOLID: Record<string, string> = {
+  navy: "bg-sky-500",
+  teal: "bg-teal-500",
+  gold: "bg-amber-500",
+  sky: "bg-sky-500",
+  green: "bg-emerald-500",
+  red: "bg-rose-500",
+  sand: "bg-slate-500",
+  amber: "bg-orange-500",
 };
 
 export const DASH_STAT_ICONS = {
@@ -189,7 +204,7 @@ export function DashStat({
   sub?: string;
   money?: boolean;
   icon: DashStatIcon;
-  tone?: keyof typeof ICON_BG;
+  tone?: keyof typeof ICON_SOLID;
   trend?: number | null;
 }) {
   const Icon = DASH_STAT_ICONS[icon];
@@ -198,9 +213,7 @@ export function DashStat({
   return (
     <div className="dash-stat">
       <div className="flex items-start justify-between gap-2">
-        <div className={`dash-stat-icon ${ICON_BG[tone] ?? ICON_BG.navy}`}>
-          <Icon size={20} strokeWidth={1.75} />
-        </div>
+        <SolidIcon icon={Icon} className={ICON_SOLID[tone] ?? ICON_SOLID.navy} boxClass="dash-stat-icon rounded-lg" size={20} />
         {trend != null && (
           <span className={`flex items-center gap-0.5 text-xs font-medium ${trendCls}`}>
             <TrendIcon size={14} />
@@ -232,7 +245,7 @@ export function Tabs({ items, active }: { items: { href: string; label: string; 
   return (
     <div className="no-print mb-4 flex gap-1 overflow-x-auto">
       {items.map((i) => (
-        <Link key={i.key} href={i.href} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${active === i.key ? "bg-gradient-to-r from-sky-600 to-sky-500 text-white shadow-sm" : "text-[var(--app-mute)] hover:bg-sky-50 hover:text-sky-800"}`}>
+        <Link key={i.key} href={i.href} className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ${active === i.key ? "bg-sky-100 text-sky-800 ring-1 ring-sky-200" : "text-[var(--app-mute)] hover:bg-sky-50 hover:text-sky-800"}`}>
           {i.label}
         </Link>
       ))}

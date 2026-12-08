@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useLang, useT } from "./Lang";
 import { BrandMark } from "./ui";
+import { MOD_SOLID, SolidIcon } from "./filled-icon";
 import { HeaderBar } from "./HeaderBar";
 import { logoutAction } from "@/actions/auth";
 
@@ -28,6 +29,7 @@ const NAV: { mod: string; href: string; icon: LucideIcon }[] = [
   { mod: "reports", href: "/reports", icon: BarChart3 },
   { mod: "settings", href: "/settings", icon: Settings },
 ];
+
 const QUICK = [
   { mod: "sales", href: "/sales?add=1", label: "quick.sale", icon: ShoppingCart },
   { mod: "purchases", href: "/purchases?add=1", label: "quick.purchase", icon: PackagePlus },
@@ -58,6 +60,10 @@ export default function Shell({
       return !c;
     });
   };
+  const headerMenu = () => {
+    if (typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches) toggle();
+    else setSheet("more");
+  };
   const logout = async () => {
     await logoutAction();
     router.push("/login");
@@ -69,15 +75,15 @@ export default function Shell({
   return (
     <div className="min-h-dvh">
       <aside
-        className={`shell-side fixed inset-y-0 start-0 z-30 hidden flex-col text-white transition-[width] md:flex ${collapsed ? "w-[76px]" : "w-[17.5rem]"}`}
+        className={`shell-side shell-side-flat fixed inset-y-0 start-0 z-30 hidden flex-col transition-[width] md:flex ${collapsed ? "w-[76px]" : "w-[17.5rem]"}`}
       >
         <div className={`side-brand flex flex-col gap-3 px-3 py-4 ${collapsed ? "items-center" : ""}`}>
           <div className={`flex w-full items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
-            <BrandMark onDark className="h-11 w-11" />
+            <BrandMark className="h-11 w-11" />
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-semibold leading-tight">{biz || "TradeERP"}</div>
-                <div className="mt-0.5 truncate text-[11px] text-white/55">
+                <div className="truncate text-sm font-semibold leading-tight text-[var(--app-ink)]">{biz || "TradeERP"}</div>
+                <div className="mt-0.5 truncate text-[11px] text-[var(--app-mute)]">
                   {user.name} · {t("role." + user.role)}
                 </div>
               </div>
@@ -87,16 +93,15 @@ export default function Shell({
         <nav className="side-nav relative z-[1] flex-1 space-y-0.5 overflow-y-auto px-2 pb-2">
           {items.map((n) => {
             const on = active(n.href);
+            const solid = MOD_SOLID[n.mod] ?? MOD_SOLID.dashboard;
             return (
               <Link
                 key={n.href}
                 href={n.href}
                 title={t("nav." + n.mod)}
-                className={`side-link flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${on ? "side-link-active" : "text-white/80 hover:bg-white/8 hover:text-white"}`}
+                className={`side-link side-link-flat flex items-center gap-3 rounded-lg px-2 py-2 text-sm ${on ? "side-link-active-flat" : "text-[var(--app-mute)] hover:bg-sky-50/80 hover:text-[var(--app-ink)]"}`}
               >
-                <span className={`side-link-icon grid h-9 w-9 shrink-0 place-items-center rounded-lg ${on ? "bg-white/22 text-white shadow-inner" : "bg-white/10 text-white/90"}`}>
-                  <n.icon size={18} strokeWidth={1.75} />
-                </span>
+                <SolidIcon icon={n.icon} className={`${solid} ${on ? "ring-2 ring-sky-200 ring-offset-1" : "opacity-90"}`} />
                 {!collapsed && <span className="truncate font-medium">{t("nav." + n.mod)}</span>}
               </Link>
             );
@@ -105,23 +110,20 @@ export default function Shell({
         <button
           type="button"
           onClick={toggle}
-          className="relative z-[1] m-2 flex items-center gap-3 rounded-xl border border-white/10 px-3 py-2.5 text-xs text-white/60 hover:bg-white/8"
+          className="relative z-[1] m-2 flex items-center gap-3 rounded-lg border border-[var(--app-line)] bg-white px-3 py-2.5 text-xs text-[var(--app-mute)] hover:bg-sky-50"
         >
           <PanelRightClose size={18} className={`${collapsed ? "" : "rotate-180"} ${lang === "en" ? "scale-x-[-1]" : ""}`} />
           {!collapsed && t("nav.collapse")}
         </button>
       </aside>
 
-      <header className={`shell-top flex h-14 items-center gap-3 px-4 md:h-[4.25rem] md:px-6 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
-        <button type="button" className="header-icon-btn shrink-0 md:hidden" onClick={toggle} aria-label="menu">
-          <Menu size={20} />
+      <header className={`shell-top flex h-14 items-center gap-2 px-4 md:h-16 md:gap-3 md:px-6 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
+        <button type="button" className="header-icon-btn header-icon-menu shrink-0" onClick={headerMenu} aria-label="menu">
+          <Menu size={20} fill="currentColor" strokeWidth={0} />
         </button>
-        <button type="button" className="header-icon-btn hidden shrink-0 md:grid" onClick={toggle} aria-label="menu">
-          <Menu size={20} />
-        </button>
-        <HeaderBar />
-        <button type="button" className="header-icon-btn hidden shrink-0 sm:grid" onClick={logout} title={t("nav.logout")}>
-          <LogOut size={17} />
+        <HeaderBar onSearchMobile={() => router.push("/reports")} />
+        <button type="button" className="header-icon-btn header-icon-logout hidden shrink-0 sm:grid" onClick={logout} title={t("nav.logout")}>
+          <LogOut size={17} fill="currentColor" strokeWidth={0} />
         </button>
       </header>
 
@@ -156,9 +158,9 @@ export default function Shell({
               <button type="button" className="btn btn-sm" onClick={() => setSheet(null)}><X size={16} /></button>
             </div>
             <div className="grid grid-cols-3 gap-3">
-              {(sheet === "more" ? items.map((n) => ({ href: n.href, label: "nav." + n.mod, icon: n.icon })) : quick).map((n) => (
+              {(sheet === "more" ? items.map((n) => ({ href: n.href, label: "nav." + n.mod, icon: n.icon, mod: n.mod })) : quick).map((n) => (
                 <Link key={n.href} href={n.href} className="app-quick-tile flex flex-col items-center gap-2 rounded-xl border p-3 text-center text-xs font-medium">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-[var(--app-soft)] text-[var(--app-ink)]"><n.icon size={18} /></span>
+                  <SolidIcon icon={n.icon} className={MOD_SOLID[n.mod] ?? MOD_SOLID.dashboard} boxClass="h-10 w-10 rounded-lg" />
                   {t(n.label)}
                 </Link>
               ))}
@@ -170,10 +172,11 @@ export default function Shell({
   );
 }
 
-function BItem({ n, active, label }: { n: { href: string; icon: LucideIcon }; active: boolean; label: string }) {
+function BItem({ n, active, label }: { n: { href: string; icon: LucideIcon; mod: string }; active: boolean; label: string }) {
+  const solid = MOD_SOLID[n.mod] ?? MOD_SOLID.dashboard;
   return (
-    <Link href={n.href} className={`flex flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] ${active ? "font-semibold text-[var(--app-ink)]" : "text-[var(--app-mute)]"}`}>
-      <n.icon size={20} />
+    <Link href={n.href} className={`flex flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] ${active ? "font-semibold text-[var(--app-ink)]" : "text-[var(--app-mute)]"}`}>
+      <SolidIcon icon={n.icon} className={solid} boxClass={`h-8 w-8 rounded-lg ${active ? "ring-2 ring-sky-200" : "opacity-85"}`} size={16} />
       <span className="max-w-full truncate">{label}</span>
     </Link>
   );

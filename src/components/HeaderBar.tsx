@@ -7,7 +7,7 @@ import { LANG_CYCLE, LANG_LABEL } from "@/lib/lang";
 import { setLangAction } from "@/actions/auth";
 import type { Lang } from "@/lib/fmt";
 
-export function HeaderBar({ onMenu }: { onMenu?: () => void }) {
+export function HeaderBar({ onSearchMobile }: { onSearchMobile?: () => void }) {
   const t = useT();
   const lang = useLang();
   const router = useRouter();
@@ -41,9 +41,9 @@ export function HeaderBar({ onMenu }: { onMenu?: () => void }) {
   };
 
   return (
-    <div className="flex flex-1 items-center justify-between gap-3 md:gap-6">
+    <div className="flex min-w-0 flex-1 items-center justify-between gap-2 md:gap-4">
       <form onSubmit={search} className="glass-search hidden min-w-0 flex-1 md:flex md:max-w-md">
-        <Search size={18} className="shrink-0 text-mute" />
+        <Search size={18} className="shrink-0 text-sky-500" fill="currentColor" strokeWidth={0} />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -51,16 +51,21 @@ export function HeaderBar({ onMenu }: { onMenu?: () => void }) {
           className="min-w-0 flex-1 bg-transparent text-sm text-[var(--app-ink)] outline-none placeholder:text-[var(--app-mute)]"
         />
       </form>
-      <button type="button" className="md:hidden rounded-lg p-2 text-[var(--app-ink)] hover:bg-[var(--app-soft)]" onClick={onMenu} aria-label="menu">
-        <Search size={20} />
+      <button
+        type="button"
+        className="header-icon-btn header-icon-search md:hidden"
+        onClick={() => (onSearchMobile ? onSearchMobile() : router.push("/reports"))}
+        aria-label={t("common.search")}
+      >
+        <Search size={18} fill="currentColor" strokeWidth={0} />
       </button>
       <div className="flex items-center gap-1.5 sm:gap-2">
-        <button type="button" className="header-icon-btn relative" aria-label="notifications">
-          <Bell size={18} />
+        <button type="button" className="header-icon-btn header-icon-bell relative" aria-label="notifications">
+          <Bell size={18} fill="currentColor" strokeWidth={0} />
           <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
         </button>
-        <button type="button" className="header-icon-btn" onClick={toggleTheme} aria-label="theme">
-          {dark ? <Sun size={18} /> : <Moon size={18} />}
+        <button type="button" className="header-icon-btn header-icon-theme" onClick={toggleTheme} aria-label="theme">
+          {dark ? <Sun size={18} fill="currentColor" strokeWidth={0} /> : <Moon size={18} fill="currentColor" strokeWidth={0} />}
         </button>
         <button type="button" className="header-lang-btn" onClick={switchLang} title={LANG_LABEL[LANG_CYCLE[lang as Lang]]}>
           {LANG_LABEL[lang as Lang]}

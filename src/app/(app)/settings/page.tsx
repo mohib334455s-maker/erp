@@ -31,7 +31,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             { name: "bizName", label: t("set.bizName"), def: st.bizName ?? "", span: 2 },
             { name: "bizPhone", label: t("party.phone"), def: st.bizPhone ?? "" },
             { name: "bizTaxId", label: t("set.taxId"), def: st.bizTaxId ?? "" },
-            { name: "bizAddress", label: t("party.address"), def: st.bizAddress ?? "", type: "textarea" },
+            { name: "date_calendar", label: t("set.dateCalendar"), type: "select", def: st.date_calendar || "gregorian", options: [
+              { value: "gregorian", label: t("set.calGregorian") },
+              { value: "jalali", label: t("set.calJalali") },
+            ]},
+            { name: "bizAddress", label: t("party.address"), def: st.bizAddress ?? "", type: "textarea", span: 2 },
           ]} />
           <p className="mt-4 text-xs text-mute">{t("set.baseCurrency")}: AFN · {t("set.langNote")}: {lang === "fa" ? "دری" : lang === "ps" ? "پښتو" : "English"}</p>
         </Card>
@@ -161,6 +165,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         const backups = listBackups();
         return (
           <>
+            {st.demo_pack === "1" && (
+              <Card title={t("set.demoTitle")} className="mb-4 border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white">
+                <p className="text-sm text-[var(--app-ink)]">{t("set.demoLoaded")}</p>
+                <p className="mt-2 text-xs text-mute">{t("set.demoCmd")}</p>
+              </Card>
+            )}
             <Card title={t("set.lockPeriod")} className="mb-4 max-w-xl">
               <p className="mb-3 text-sm text-mute">{t("set.lockPeriodHint")}</p>
               <SimpleForm action={lockPeriod} submitLabel={t("set.lockPeriodSave")} resetOnSuccess={false} fields={[

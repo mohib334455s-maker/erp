@@ -3,7 +3,8 @@ import { resolve } from "path";
 
 config({ path: resolve(process.cwd(), ".env") });
 
-const N = 22;
+const N = 10;
+const TRANSIT = 3;
 const BY = "نمایشی";
 
 const FIRST = ["احمد", "محمد", "کریم", "نبی", "عبدالله", "فرید", "وحید", "نادر", "یوسف", "حامد", "سمیع", "جلال", "رهام", "سهیل", "کامران", "شهاب", "بهرام", "داود", "عثمان", "زکریا", "ایوب", "سلیمان"];
@@ -131,13 +132,19 @@ async function main() {
           { code: A.ap, credit: goods, partyId: suppliers[i] },
         ],
       });
-      await receivePurchase(t, pur.id, BY, date);
+      if (i < N - TRANSIT) await receivePurchase(t, pur.id, BY, date);
+      else {
+        await t.update(s.shipments).set({ status: "in_transit" }).where(eq(s.shipments.id, sh.id));
+        await t.update(s.purchases).set({ shippingStatus: "in_transit" }).where(eq(s.purchases.id, pur.id));
+      }
     }
 
+    const stocked = N - TRANSIT;
     for (let i = 0; i < N; i++) {
+      const pi = i % stocked;
       const date = day(24 - (i % 20));
       const qty = 4;
-      const price = r2(costs[i] * 1.35);
+      const price = r2(costs[pi] * 1.35);
       const total = r2(qty * price);
       const credit = i % 3 === 0;
       const paid = credit ? r2(total / 2) : total;
@@ -148,9 +155,9 @@ async function main() {
         payAccount: i % 2 ? "bank" : "cash", notes: "نمایشی", createdBy: BY,
       }).returning();
       const [it] = await t.insert(s.saleItems).values({
-        saleId: sale.id, productId: productIds[i], qty, unitPrice: price, lineTotal: total,
+        saleId: sale.id, productId: productIds[pi], qty, unitPrice: price, lineTotal: total,
       }).returning();
-      const cogs = await consumeFifo(t, { productId: productIds[i], qty, refType: "sale", itemId: it.id, refId: sale.id, date, by: BY });
+      const cogs = await consumeFifo(t, { productId: productIds[pi], qty, refType: "sale", itemId: it.id, refId: sale.id, date, by: BY });
       await t.update(s.saleItems).set({ cogs }).where(eq(s.saleItems.id, it.id));
       await t.update(s.sales).set({ cogs, profit: r2(total - cogs) }).where(eq(s.sales.id, sale.id));
       await post(t, {
@@ -167,9 +174,10 @@ async function main() {
     }
 
     for (let i = 0; i < N; i++) {
+      const pi = i % stocked;
       const date = day(18 - (i % 14));
       const qty = 2;
-      const foreignPrice = r2((costs[i] * 1.5) / usdRate);
+      const foreignPrice = r2((costs[pi] * 1.5) / usdRate);
       const totalForeign = r2(qty * foreignPrice);
       const totalAfn = r2(totalForeign * usdRate);
       const docNo = await nextDoc(t, "EXP-O", date);
@@ -180,9 +188,9 @@ async function main() {
         notes: "نمایشی", createdBy: BY,
       }).returning();
       const [it] = await t.insert(s.exportItems).values({
-        exportId: ex.id, productId: productIds[i], qty, unitPriceForeign: foreignPrice, lineForeign: totalForeign,
+        exportId: ex.id, productId: productIds[pi], qty, unitPriceForeign: foreignPrice, lineForeign: totalForeign,
       }).returning();
-      const cogs = await consumeFifo(t, { productId: productIds[i], qty, refType: "export", itemId: it.id, refId: ex.id, date, by: BY });
+      const cogs = await consumeFifo(t, { productId: productIds[pi], qty, refType: "export", itemId: it.id, refId: ex.id, date, by: BY });
       await t.update(s.exportItems).set({ cogs }).where(eq(s.exportItems.id, it.id));
       await t.update(s.exportOrders).set({ cogs, profit: r2(totalAfn - cogs) }).where(eq(s.exportOrders.id, ex.id));
       await post(t, {
@@ -234,10 +242,33 @@ async function main() {
       });
     }
 
+    const partnerIds: number[] = [];
+    for (let i = 0; i < N; i++) {
+      const [p] = await t.insert(s.partners).values({
+        name: `دمو-شریک ${i + 1}`,
+        phone: `0799${String(10000 + i)}`,
+        active: true,
+      }).returning();
+      partnerIds.push(p.id);
+      const date = day(10 - (i % 8));
+      const amount = r2(25000 + i * 1500);
+      const docNo = await nextDoc(t, "PTN", date);
+      await t.insert(s.partnerTx).values({
+        docNo,
+        idemKey: `demo-partner-${i}`,
+        date,
+        partnerId: p.id,
+        kind: "capital_in",
+        amount,
+        account: i % 2 ? "bank" : "cash",
+        note: "سرمایه نمایشی",
+      });
+    }
+
     await t.insert(s.settings).values({ key: "demo_pack", value: "1" });
   });
 
-  console.log("demo loaded:", N, "in each of products, customers, suppliers, exchangers, buyers, purchases, sales, exports, expenses, exchange");
+  console.log("demo loaded:", N, "each in products, parties, purchases, sales, exports, expenses, exchange, partners;", TRANSIT, "shipments in transit");
   process.exit(0);
 }
 

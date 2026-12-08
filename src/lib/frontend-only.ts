@@ -18,4 +18,5 @@ export const PREVIEW_SETTINGS: Record<string, string> = {
   bizName: "TradeERP",
   invoiceFooter: "",
   lastBackup: "",
+  date_calendar: "gregorian",
 };

@@ -16,7 +16,7 @@ export default async function AccountingPage() {
   const { t } = await getT();
   const b = await balances();
   const pays = await q(sql`
-    select p.id, p.doc_no, p.date, pa.name party, p.kind, p.amount::float8 amount, p.account, p.status, (p.status='active') can_cancel
+    select p.id, p.doc_no, p.date, p.party_id, pa.name party, p.kind, p.amount::float8 amount, p.account, p.status, (p.status='active') can_cancel
     from payments p join parties pa on pa.id=p.party_id order by p.date desc, p.id desc limit 100`);
   const entries = await q(sql`
     select e.id, e.doc_no, e.date, e.memo, e.ref_type, (select sum(debit) from journal_lines where entry_id=e.id)::float8 amount, e.reversed
@@ -61,7 +61,8 @@ export default async function AccountingPage() {
       </Card>
       <PageSection title={t("acct.receipts")}>
       <DataTable exportName="payments" columns={[
-        { key: "doc_no", label: t("col.doc") }, { key: "date", label: t("col.date"), type: "date" }, { key: "party", label: t("party.party") },
+        { key: "doc_no", label: t("col.doc") }, { key: "date", label: t("col.date"), type: "date" },
+        { key: "party", label: t("party.party"), type: "link", href: "/parties/{party_id}" },
         { key: "kind", label: t("col.type") }, { key: "amount", label: t("col.amount"), type: "money" }, { key: "account", label: t("pay.account"), hide: true },
         { key: "status", label: t("col.status"), type: "badge" },
         ...(write

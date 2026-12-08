@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp, ChevronLeft, ChevronRight, Download, Printer, Search } from "lucide-react";
 import { useLang, useT } from "./Lang";
 import { ActionButton, Badge } from "./ui";
+import { DisplayDate } from "./DisplayDate";
 import { fmt } from "@/lib/fmt";
 
 export type Col = {
@@ -31,7 +32,7 @@ function cell(c: Col, r: Row, raw = false) {
     case "money": return raw ? v : <span className="num">{fmt(v)}</span>;
     case "qty": return raw ? v : <span className="num">{fmt(v, 3)}</span>;
     case "int": return raw ? v : <span className="num">{v}</span>;
-    case "date": return raw ? v : <span className="num">{String(v).slice(0, 10)}</span>;
+    case "date": return raw ? String(v).slice(0, 10) : <DisplayDate value={String(v)} />;
     case "badge": return raw ? v : <Badge value={String(v)} />;
     case "link": {
       if (raw) return v;
@@ -100,7 +101,7 @@ export default function DataTable({
 
   const CODE_KEYS = new Set(["doc_no", "code", "no", "lot_doc"]);
   const linkCol = columns.find((c) => CODE_KEYS.has(c.key) && c.type === "link" && c.href);
-  const shown = columns.filter((c) => !CODE_KEYS.has(c.key));
+  const shown = columns.filter((c) => !CODE_KEYS.has(c.key) && !c.hide);
   const rowHref = (r: Row) => (linkCol?.href || "").replace(/\{(\w+)\}/g, (_, k) => String(r[k] ?? ""));
   const rowNo = (r: Row, n: number) => linkCol
     ? <Link href={rowHref(r)} className="num link-sky font-semibold hover:underline">{n}</Link>

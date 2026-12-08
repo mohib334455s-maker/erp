@@ -114,7 +114,7 @@ export async function toggleCurrency(v: { code: string; active: boolean }) {
 
 export async function saveSettings(v: V) {
   return guarded("settings", "settings.save", async () => {
-    const keys = ["bizName", "bizPhone", "bizAddress", "bizTaxId", "invoiceHeader", "invoiceFooter", "invoiceNote", "paperSize", "showSignature", "locked_to"];
+    const keys = ["bizName", "bizPhone", "bizAddress", "bizTaxId", "invoiceHeader", "invoiceFooter", "invoiceNote", "paperSize", "showSignature", "locked_to", "date_calendar"];
     for (const k of keys) {
       if (v[k] === undefined) continue;
       await db
