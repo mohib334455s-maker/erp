@@ -41,7 +41,6 @@ export const DICT: Record<string, [string, string, string]> = {
   "dash.netProfit": ["سود و زیان خالص", "ګټه و تاوان خالص", "Net profit / loss"], "dash.partnerShare": ["سهم شرکا (قابل پرداخت)", "د شریکانو وېش (د تادیې وړ)", "Partner shares payable"], "dash.products": ["قلم جنس", "کرښه توکی", "products"],
   "dash.purchases": ["مجموع خریدها", "ټول پیرودونه", "Total purchases"], "dash.sales": ["مجموع فروش‌ها", "ټول پلورونه", "Total sales"], "dash.trend": ["روند خرید، فروش و سود", "روند پیرود، پلور او ګټه", "Purchases, sales & profit trend"],
   "dash.welcome": ["به سیستم خوش آمدید، {name} صاحب!", "سیسټم ته ښه راغلاست، {name}!", "Welcome, {name}!"],
-  "dash.tagline": ["خراسان، سرزمین افتخار", "خراسان، د ویاړ ځمکه", "Khorasan, land of pride"],
   "dash.sectionFinance": ["خلاصه مالی", "مالي لنډیز", "Financial overview"],
   "dash.sectionOperations": ["موجودی و عملیات", "موجودات او عملیات", "Inventory & operations"],
   "dash.sectionRecent": ["فعالیت اخیر", "وروستي فعالیت", "Recent activity"],

@@ -26,7 +26,7 @@ export function TrendPanel(props: {
             type="button"
             onClick={() => setTab(x.k)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              tab === x.k ? "bg-navy text-white" : "bg-[var(--app-soft)] text-[var(--app-mute)] hover:text-[var(--app-ink)]"
+              tab === x.k ? "bg-gradient-to-r from-sky-600 to-sky-500 text-white shadow-sm" : "bg-[var(--app-soft)] text-[var(--app-mute)] hover:bg-sky-50 hover:text-sky-800"
             }`}
           >
             {x.label}

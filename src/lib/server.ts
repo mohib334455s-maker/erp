@@ -116,7 +116,17 @@ export async function guarded<T>(mod: Mod, action: string, fn: (u: User) => Prom
 }
 
 export async function tx<T>(fn: (t: Tx) => Promise<T>) {
-  return db.transaction(fn);
+  const max = 3;
+  for (let attempt = 0; attempt < max; attempt++) {
+    try {
+      return await db.transaction(fn);
+    } catch (e: unknown) {
+      const code = (e as { code?: string })?.code;
+      if (code === "40001" && attempt < max - 1) continue;
+      throw e;
+    }
+  }
+  throw new Error("tx: unreachable");
 }
 
 /* ───────── query helpers ───────── */

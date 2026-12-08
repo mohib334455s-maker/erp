@@ -94,7 +94,7 @@ export default function Shell({
                 title={t("nav." + n.mod)}
                 className={`side-link flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${on ? "side-link-active" : "text-white/80 hover:bg-white/8 hover:text-white"}`}
               >
-                <span className={`side-link-icon grid h-9 w-9 shrink-0 place-items-center rounded-lg ${on ? "bg-gold/25 text-gold-bright" : "bg-white/8 text-white/90"}`}>
+                <span className={`side-link-icon grid h-9 w-9 shrink-0 place-items-center rounded-lg ${on ? "bg-white/22 text-white shadow-inner" : "bg-white/10 text-white/90"}`}>
                   <n.icon size={18} strokeWidth={1.75} />
                 </span>
                 {!collapsed && <span className="truncate font-medium">{t("nav." + n.mod)}</span>}
@@ -127,7 +127,7 @@ export default function Shell({
 
       <main className={`shell-main px-4 pb-28 pt-5 md:px-8 md:pb-10 md:pt-7 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
         {preview && (
-          <div className="no-print mb-4 rounded-xl border border-amber-500/40 bg-[color-mix(in_srgb,var(--app-surface)_88%,#b45309_12%)] px-4 py-2.5 text-center text-sm text-[var(--app-ink)]">
+          <div className="no-print mb-4 rounded-xl border border-sky-300/60 bg-gradient-to-r from-sky-50 to-white px-4 py-2.5 text-center text-sm text-sky-900">
             {t("preview.banner")}
           </div>
         )}

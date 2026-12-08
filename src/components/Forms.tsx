@@ -44,7 +44,7 @@ export function Input({ f, value, onChange }: { f: Field; value: any; onChange: 
     );
   if (f.type === "textarea") return <textarea {...common} rows={3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />;
   if (f.type === "checkbox")
-    return <input type="checkbox" className="h-5 w-5 accent-teal" checked={!!value} onChange={(e) => onChange(e.target.checked)} />;
+    return <input type="checkbox" className="h-5 w-5 accent-sky-600" checked={!!value} onChange={(e) => onChange(e.target.checked)} />;
   if (f.type === "image")
     return (
       <div className="flex items-center gap-3">

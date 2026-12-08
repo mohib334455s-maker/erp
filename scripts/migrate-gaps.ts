@@ -1,3 +1,4 @@
+/** @deprecated Use drizzle migrations (`npm run db:migrate`). Kept for one-off brownfield DBs created before Phase 4. */
 import { config } from "dotenv";
 import { resolve } from "path";
 config({ path: resolve(process.cwd(), ".env") });

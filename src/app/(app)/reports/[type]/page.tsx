@@ -3,7 +3,7 @@ import { sql } from "drizzle-orm";
 import { getSettings, getT, guard, q } from "@/lib/server";
 import { options } from "@/lib/queries";
 import { buildReport, type Filters, type FilterKey } from "@/lib/reports";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, ReportPrintHeader } from "@/components/ui";
 import DataTable from "@/components/DataTable";
 import { today, yearStart } from "@/lib/fmt";
 
@@ -45,16 +45,16 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
   return (
     <div>
       <PageHeader title={rep.title} />
-      <form method="get" className="card no-print mb-4 flex flex-wrap items-end gap-3 p-4">
+      <form method="get" className="card no-print mb-4 flex flex-wrap items-end gap-3 border-sky-200/80 bg-gradient-to-b from-white to-sky-50/40 p-4">
         {controls}
         <button className="btn btn-primary">{t("rep.apply")}</button>
         <a href={`/reports/${type}`} className="btn">{t("rep.reset")}</a>
       </form>
-      <div className="print-only mb-4 text-center">
-        <div className="text-lg font-bold">{st.bizName}</div>
-        <div className="text-base font-semibold">{rep.title}</div>
-        <div className="text-xs">{summary} · {new Date().toISOString().slice(0, 10)}</div>
-      </div>
+      <ReportPrintHeader
+        biz={st.bizName}
+        title={rep.title}
+        meta={`${summary ? summary + " · " : ""}${new Date().toISOString().slice(0, 10)}`}
+      />
       <DataTable exportName={type} title={rep.title} pageSize={25} columns={rep.columns} rows={rep.rows.map((r, i) => ({ id: i, ...r }))} />
     </div>
   );

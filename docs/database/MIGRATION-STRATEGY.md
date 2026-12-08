@@ -26,14 +26,17 @@ npm run test:reports
 # 6. Commit schema + migration SQL together
 ```
 
-## Current state (legacy)
+## Current state
 
 | Mechanism | Use |
 |-----------|-----|
-| `npm run db:push` | Sync schema without history |
-| `npm run migrate:gaps` | Raw SQL patches (export_returns, credit_limit, etc.) |
+| `npm run db:generate` | Generate SQL after editing `schema.ts` |
+| `npm run db:migrate` | Apply migrations in `drizzle/` |
+| `npm run db:stamp-baseline` | Brownfield: mark `0000_baseline` applied without re-running DDL |
+| `npm run db:push` | Local dev only — no migration history |
+| `npm run migrate:gaps` | **Deprecated** — folded into baseline schema |
 
-**Phase 4 action:** Generate baseline migration capturing full schema; add follow-up migration that is no-op if `migrate:gaps` already applied (or document one-time manual reconciliation).
+See [RECONCILE-EXISTING-DB.md](./RECONCILE-EXISTING-DB.md).
 
 ## Rollback
 

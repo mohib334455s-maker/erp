@@ -64,7 +64,6 @@ export default async function Dashboard() {
 
       <div className="dash-welcome">
         <p className="text-base font-semibold text-[var(--app-ink)]">{welcome}</p>
-        <p className="mt-1 text-sm text-[var(--app-mute)]">{t("dash.tagline")}</p>
       </div>
 
       <section className="dash-section !mt-0">

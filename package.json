@@ -9,12 +9,20 @@
     "typecheck": "tsc --noEmit",
     "test:core": "tsx scripts/test-core.ts",
     "test:reports": "tsx scripts/test-reports.ts",
+    "test:db-integrity": "tsx scripts/test-db-integrity.ts",
+    "test:db": "npm run test:core && npm run test:db-integrity && npm run test:reports",
     "demo:seed": "tsx scripts/demo-seed.ts",
     "demo:clear": "tsx scripts/demo-clear.ts",
     "demo:reset": "tsx scripts/demo-clear.ts && tsx scripts/demo-seed.ts",
     "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:stamp-baseline": "tsx scripts/db-stamp-baseline.ts",
+    "db:backup": "tsx scripts/db-backup.ts",
+    "db:setup": "npm run db:migrate && npm run ensure:split",
     "migrate:gaps": "tsx scripts/migrate-gaps.ts",
-    "ensure:split": "tsx scripts/ensure-default-split.ts"
+    "ensure:split": "tsx scripts/ensure-default-split.ts",
+    "reset:admin": "tsx scripts/reset-admin.ts"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.0",

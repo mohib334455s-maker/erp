@@ -27,7 +27,7 @@ import type { Res } from "@/lib/server";
 
 export function BrandMark({ className = "h-9 w-9", onDark }: { className?: string; onDark?: boolean }) {
   return (
-    <span className={`brand-mark inline-flex shrink-0 ${onDark ? "brand-mark-on-dark" : ""}`}>
+    <span className={`brand-mark inline-flex shrink-0 rounded-xl bg-white/10 p-0.5 ${onDark ? "brand-mark-on-dark" : "brand-mark-light"}`}>
       <Image
         src="/brand-emblem.png"
         alt=""
@@ -81,11 +81,11 @@ export function EntityTile({
     amountTone === "red" ? "text-red-600" : amountTone === "teal" ? "text-teal" : "text-[var(--app-ink)]";
   const initial = title.slice(0, 1);
   return (
-    <Link href={href} className="entity-tile flex items-center justify-between gap-3 rounded-xl border border-[var(--app-line)] p-3 transition-colors hover:bg-[var(--app-soft)]">
+    <Link href={href} className="entity-tile flex items-center justify-between gap-3 rounded-xl border border-[var(--app-line)] bg-[var(--app-surface)] p-3 transition-all hover:border-sky-300 hover:bg-sky-50/80 hover:shadow-sm">
       <span className="flex min-w-0 items-center gap-2.5">
         {image
-          ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={image} alt="" className="h-10 w-10 shrink-0 rounded-full border border-gold object-cover" />
-          : <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright">{initial}</span>}
+          ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={image} alt="" className="h-10 w-10 shrink-0 rounded-full border-2 border-sky-200 object-cover" />
+          : <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-sky-700 text-sm font-bold text-white shadow-sm">{initial}</span>}
         <span className="min-w-0">
           <span className="block truncate text-sm font-medium text-[var(--app-ink)]">{title}</span>
           {subtitle ? <span className="block truncate text-[11px] text-[var(--app-mute)]">{subtitle}</span> : null}
@@ -99,9 +99,22 @@ export function EntityTile({
 export function PageHeader({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   return (
     <div className="page-head no-print flex flex-wrap items-center justify-between gap-3">
-      <p className="min-w-0 text-xl font-semibold tracking-tight text-[var(--app-ink)] md:text-2xl">{title}</p>
+      <div className="min-w-0 flex-1">
+        <p className="text-xl font-semibold tracking-tight text-[var(--app-ink)] md:text-2xl">{title}</p>
+        {sub ? <p className="mt-1 text-sm text-[var(--app-mute)]">{sub}</p> : null}
+        <span className="page-head-accent" aria-hidden />
+      </div>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
-      {sub ? <p className="w-full text-sm text-[var(--app-mute)]">{sub}</p> : null}
+    </div>
+  );
+}
+
+export function ReportPrintHeader({ biz, title, meta }: { biz?: string; title: string; meta?: string }) {
+  return (
+    <div className="print-only print-report-header">
+      {biz ? <div className="print-biz">{biz}</div> : null}
+      <div className="print-title">{title}</div>
+      {meta ? <div className="print-meta">{meta}</div> : null}
     </div>
   );
 }
@@ -135,9 +148,10 @@ export function Stat({ label, value, sub, tone = "navy", money = true, fill }: {
 }
 
 const ICON_BG: Record<string, string> = {
-  navy: "bg-navy",
-  teal: "bg-teal",
-  gold: "bg-gold",
+  navy: "bg-gradient-to-br from-sky-600 to-sky-800",
+  teal: "bg-gradient-to-br from-sky-400 to-sky-600",
+  gold: "bg-gradient-to-br from-sky-300 to-sky-500",
+  sky: "bg-gradient-to-br from-sky-400 to-sky-600",
   green: "bg-emerald-600",
   red: "bg-red-600",
   sand: "bg-[#9a8260]",
@@ -210,7 +224,7 @@ const RED = ["cancelled", "unpaid", "out", "out_of_stock"];
 
 export function Badge({ value, label }: { value: string; label?: string }) {
   const t = useT();
-  const cls = GREEN.includes(value) ? "bg-emerald-50 text-emerald-700" : AMBER.includes(value) ? "bg-amber-50 text-amber-700" : RED.includes(value) ? "bg-red-50 text-red-600" : "bg-navy-soft text-navy";
+  const cls = GREEN.includes(value) ? "bg-emerald-50 text-emerald-700" : AMBER.includes(value) ? "bg-amber-50 text-amber-700" : RED.includes(value) ? "bg-red-50 text-red-600" : "bg-sky-100 text-sky-800";
   return <span className={`badge ${cls}`}>{label ?? t("st." + value)}</span>;
 }
 
@@ -218,7 +232,7 @@ export function Tabs({ items, active }: { items: { href: string; label: string; 
   return (
     <div className="no-print mb-4 flex gap-1 overflow-x-auto">
       {items.map((i) => (
-        <Link key={i.key} href={i.href} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${active === i.key ? "bg-navy text-white" : "text-[var(--app-mute)] hover:bg-[var(--app-soft)] hover:text-[var(--app-ink)]"}`}>
+        <Link key={i.key} href={i.href} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${active === i.key ? "bg-gradient-to-r from-sky-600 to-sky-500 text-white shadow-sm" : "text-[var(--app-mute)] hover:bg-sky-50 hover:text-sky-800"}`}>
           {i.label}
         </Link>
       ))}

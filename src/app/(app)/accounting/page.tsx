@@ -54,9 +54,9 @@ export default async function AccountingPage() {
           <Stat label={t("partners.drawings")} value={bal(b, "3030")} />
         </StatGrid>
       </PageSection>
-      <Card title={t("acct.reports")} className="mt-4">
+      <Card title={t("acct.reports")} className="mt-4 border-sky-100 bg-gradient-to-br from-white to-sky-50/30">
         <div className="flex flex-wrap gap-2">
-          {links.map(([k, label]) => <Link key={k} href={`/reports/${k}`} className="btn">{t(label)}</Link>)}
+          {links.map(([k, label]) => <Link key={k} href={`/reports/${k}`} className="btn border-sky-200 text-sky-800 hover:bg-sky-50">{t(label)}</Link>)}
         </div>
       </Card>
       <PageSection title={t("acct.receipts")}>

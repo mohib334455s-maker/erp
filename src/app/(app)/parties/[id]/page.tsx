@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { sql } from "drizzle-orm";
 import { getSettings, getT, guard, q } from "@/lib/server";
-import { Badge, Card, KV, PageHeader, PrintButton, Stat, ActionButton } from "@/components/ui";
+import { Badge, Card, KV, PageHeader, PrintButton, ReportPrintHeader, Stat, ActionButton } from "@/components/ui";
 import DataTable from "@/components/DataTable";
 import { FormModal } from "@/components/Forms";
 import { saveParty } from "@/actions/catalog";
@@ -58,10 +58,11 @@ export default async function PartyDetail({ params }: { params: Promise<{ id: st
         )}
       </PageHeader>
 
-      <div className="print-only mb-3 text-center">
-        <div className="text-lg font-bold">{st.bizName}</div>
-        <div className="text-sm">{t("party.statement")}: {p.name} — {new Date().toISOString().slice(0, 10)}</div>
-      </div>
+      <ReportPrintHeader
+        biz={st.bizName}
+        title={`${t("party.statement")}: ${p.name}`}
+        meta={new Date().toISOString().slice(0, 10)}
+      />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={run > 0 ? t("st.debtor") : run < 0 ? t("st.creditor") : t("party.balance")} value={Math.abs(run)} tone={run > 0 ? "amber" : run < 0 ? "red" : "navy"} />

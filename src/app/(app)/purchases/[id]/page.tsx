@@ -44,8 +44,8 @@ export default async function PurchaseDetail({ params }: { params: Promise<{ id:
       </PageHeader>
       <div className="mb-4 flex flex-wrap gap-2 no-print"><Badge value={p.status} /><Badge value={p.payment_status} /><Badge value={p.shipping_status} /></div>
 
-      <div className="card mx-auto max-w-3xl p-5 md:p-8">
-        <div className="mb-5 flex items-start justify-between border-b border-line pb-4">
+      <div className="card doc-print-sheet mx-auto max-w-3xl p-5 md:p-8">
+        <div className="doc-print-banner mb-5 flex items-start justify-between pb-4">
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand-emblem.png" alt="" className="h-14 w-14 shrink-0 object-contain" />

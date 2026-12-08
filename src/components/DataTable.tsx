@@ -36,7 +36,7 @@ function cell(c: Col, r: Row, raw = false) {
     case "link": {
       if (raw) return v;
       const href = (c.href || "#").replace(/\{(\w+)\}/g, (_, k) => String(r[k] ?? ""));
-      return <Link href={href} className="font-medium text-teal hover:underline">{String(v)}</Link>;
+      return <Link href={href} className="link-sky hover:underline">{String(v)}</Link>;
     }
     case "editLink": {
       if (raw) return c.label;
@@ -51,8 +51,8 @@ function cell(c: Col, r: Row, raw = false) {
       if (raw) return "";
       const initial = String(r.name ?? r.customer ?? r.supplier ?? "·").slice(0, 1);
       return v
-        ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={String(v)} alt="" className="h-9 w-9 rounded-full border border-gold object-cover" />
-        : <span className="grid h-9 w-9 place-items-center rounded-full bg-navy text-xs font-bold text-gold-bright">{initial}</span>;
+        ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={String(v)} alt="" className="h-9 w-9 rounded-full border-2 border-sky-200 object-cover" />
+        : <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-sky-700 text-xs font-bold text-white">{initial}</span>;
     }
     default: return raw ? v : <span>{String(v)}</span>;
   }
@@ -103,7 +103,7 @@ export default function DataTable({
   const shown = columns.filter((c) => !CODE_KEYS.has(c.key));
   const rowHref = (r: Row) => (linkCol?.href || "").replace(/\{(\w+)\}/g, (_, k) => String(r[k] ?? ""));
   const rowNo = (r: Row, n: number) => linkCol
-    ? <Link href={rowHref(r)} className="num font-semibold text-teal hover:underline">{n}</Link>
+    ? <Link href={rowHref(r)} className="num link-sky font-semibold hover:underline">{n}</Link>
     : <span className="num text-mute">{n}</span>;
 
   async function exportXlsx() {
@@ -147,10 +147,15 @@ export default function DataTable({
           <button className="btn" onClick={printAll} title="PDF"><Printer size={16} /> <span className="hidden sm:inline">PDF / {t("common.print")}</span></button>
         </div>
       )}
-      {title && <div className="print-only mb-2 text-lg font-bold">{title}</div>}
+      {title && (
+        <div className="print-only print-report-header">
+          <div className="print-title">{title}</div>
+          <div className="print-meta">{new Date().toISOString().slice(0, 10)}</div>
+        </div>
+      )}
 
       {/* desktop table */}
-      <div className="card hidden overflow-x-auto md:block print:block">
+      <div className="card report-table hidden overflow-x-auto md:block print:block">
         <table className="w-full border-collapse">
           <thead>
             <tr>
@@ -198,8 +203,8 @@ export default function DataTable({
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
                 {linkCol
-                  ? <Link href={rowHref(r)} className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-gold-bright">{start + i + 1}</Link>
-                  : <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-gold-bright">{start + i + 1}</span>}
+                  ? <Link href={rowHref(r)} className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-500 to-sky-700 text-xs font-bold text-white">{start + i + 1}</Link>
+                  : <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-sky-600 text-xs font-bold text-white">{start + i + 1}</span>}
                 {avatarCol && cell(avatarCol, r)}
                 <div className="min-w-0 text-sm font-semibold text-[var(--app-ink)]">{titleCol ? cell(titleCol, r) : rowNo(r, start + i + 1)}</div>
               </div>

@@ -31,10 +31,10 @@ Edit `DATABASE_URL` if your host, port, or password differ. Default Docker port 
 
 ```bash
 npm install
-npm run db:push
-npm run migrate:gaps
-npm run ensure:split
+npm run db:setup
 ```
+
+**Existing DB from older `db:push`?** See [docs/database/RECONCILE-EXISTING-DB.md](docs/database/RECONCILE-EXISTING-DB.md) (`db:stamp-baseline` then `db:migrate`).
 
 ### 4. Run
 
@@ -61,7 +61,7 @@ npm run build
 npm run start
 ```
 
-Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Run `db:push` and `migrate:gaps` once against the production database before go-live.
+Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Apply schema with `npm run db:migrate` (and `ensure:split`) before go-live. Schedule `npm run db:backup` off-server — see [docs/database/DISASTER-RECOVERY.md](docs/database/DISASTER-RECOVERY.md).
 
 ### Deploy on Vercel
 
@@ -73,9 +73,7 @@ Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Run `db:push` and `migrat
 4. On your PC (once), with that same `DATABASE_URL` in `.env`:
 
    ```bash
-   npm run db:push
-   npm run migrate:gaps
-   npm run ensure:split
+   npm run db:setup
    ```
 
 5. Redeploy on Vercel.
@@ -89,9 +87,13 @@ The build no longer needs `DATABASE_URL` at compile time.
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Development server |
-| `npm run db:push` | Apply DB schema (Drizzle) |
-| `npm run migrate:gaps` | Extra SQL migrations |
-| `npm run ensure:split` | Default partner split set |
+| `npm run db:setup` | **Migrate + default split** (first run & production) |
+| `npm run db:migrate` | Apply SQL migrations in `drizzle/` |
+| `npm run db:generate` | Generate migration after `schema.ts` change |
+| `npm run db:stamp-baseline` | Brownfield DB (was `db:push`) |
+| `npm run db:push` | Dev only — no migration history |
+| `npm run reset:admin` | Reset login password (local) |
+| `npm run test:db-integrity` | GL balance & stock checks |
 | `npm run demo:seed` | Sample data (optional) |
 | `npm run demo:clear` | Remove sample data |
 | `npm run test:core` | Ledger / FIFO smoke test |
