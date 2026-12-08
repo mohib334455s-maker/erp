@@ -43,7 +43,7 @@ export function HeaderBar({ onSearchMobile }: { onSearchMobile?: () => void }) {
   return (
     <div className="flex min-w-0 flex-1 items-center justify-between gap-2 md:gap-4">
       <form onSubmit={search} className="glass-search hidden min-w-0 flex-1 md:flex md:max-w-md">
-        <Search size={18} className="shrink-0 text-sky-500" fill="currentColor" strokeWidth={0} />
+        <Search size={18} className="shrink-0 text-sky-600" strokeWidth={2} />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -57,15 +57,15 @@ export function HeaderBar({ onSearchMobile }: { onSearchMobile?: () => void }) {
         onClick={() => (onSearchMobile ? onSearchMobile() : router.push("/reports"))}
         aria-label={t("common.search")}
       >
-        <Search size={18} fill="currentColor" strokeWidth={0} />
+        <Search size={18} strokeWidth={2} />
       </button>
       <div className="flex items-center gap-1.5 sm:gap-2">
         <button type="button" className="header-icon-btn header-icon-bell relative" aria-label="notifications">
-          <Bell size={18} fill="currentColor" strokeWidth={0} />
+          <Bell size={18} strokeWidth={2} />
           <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
         </button>
         <button type="button" className="header-icon-btn header-icon-theme" onClick={toggleTheme} aria-label="theme">
-          {dark ? <Sun size={18} fill="currentColor" strokeWidth={0} /> : <Moon size={18} fill="currentColor" strokeWidth={0} />}
+          {dark ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}
         </button>
         <button type="button" className="header-lang-btn" onClick={switchLang} title={LANG_LABEL[LANG_CYCLE[lang as Lang]]}>
           {LANG_LABEL[lang as Lang]}

@@ -39,8 +39,8 @@ const QUICK = [
 ];
 
 export default function Shell({
-  user, allowed, biz, children, preview,
-}: { user: { name: string; role: string }; allowed: string[]; biz: string; children: ReactNode; preview?: boolean }) {
+  user, allowed, biz, children, preview, onVercel,
+}: { user: { name: string; role: string }; allowed: string[]; biz: string; children: ReactNode; preview?: boolean; onVercel?: boolean }) {
   const t = useT();
   const lang = useLang();
   const path = usePathname();
@@ -119,18 +119,25 @@ export default function Shell({
 
       <header className={`shell-top flex h-14 items-center gap-2 px-4 md:h-16 md:gap-3 md:px-6 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
         <button type="button" className="header-icon-btn header-icon-menu shrink-0" onClick={headerMenu} aria-label="menu">
-          <Menu size={20} fill="currentColor" strokeWidth={0} />
+          <Menu size={20} strokeWidth={2.25} />
         </button>
         <HeaderBar onSearchMobile={() => router.push("/reports")} />
         <button type="button" className="header-icon-btn header-icon-logout hidden shrink-0 sm:grid" onClick={logout} title={t("nav.logout")}>
-          <LogOut size={17} fill="currentColor" strokeWidth={0} />
+          <LogOut size={18} strokeWidth={2} />
         </button>
       </header>
 
       <main className={`shell-main px-4 pb-28 pt-5 md:px-8 md:pb-10 md:pt-7 ${collapsed ? "md:ms-[76px]" : "md:ms-[17.5rem]"}`}>
         {preview && (
-          <div className="no-print mb-4 rounded-xl border border-sky-300/60 bg-gradient-to-r from-sky-50 to-white px-4 py-2.5 text-center text-sm text-sky-900">
-            {t("preview.banner")}
+          <div className="no-print preview-banner mb-4 rounded-xl border border-amber-300/70 bg-gradient-to-r from-amber-50 to-white px-4 py-3 text-sm text-amber-950">
+            <p className="text-center font-medium">{t("preview.banner")}</p>
+            {onVercel && (
+              <ol className="mx-auto mt-2 max-w-2xl list-decimal space-y-1 ps-5 text-xs leading-relaxed text-amber-900/90">
+                <li>{t("preview.vercelStep1")}</li>
+                <li>{t("preview.vercelStep2")}</li>
+                <li>{t("preview.vercelStep3")}</li>
+              </ol>
+            )}
           </div>
         )}
         {children}

@@ -1,10 +1,11 @@
 import type { User } from "./server";
+import { resolveDatabaseUrl } from "./database-url";
 
-/** UI preview on Vercel/host without PostgreSQL (no DATABASE_URL). Set FRONTEND_ONLY=0 to force DB even if URL is missing. */
+/** UI preview without Postgres. Set FRONTEND_ONLY=0 to require DB; =1 to force preview. */
 export function isFrontendOnly(): boolean {
   if (process.env.FRONTEND_ONLY === "0") return false;
   if (process.env.FRONTEND_ONLY === "1") return true;
-  return !process.env.DATABASE_URL?.trim();
+  return !resolveDatabaseUrl();
 }
 
 export const PREVIEW_USER: User = {

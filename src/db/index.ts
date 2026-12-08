@@ -1,5 +1,6 @@
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool, types } from "pg";
+import { poolConfigForUrl, resolveDatabaseUrl } from "@/lib/database-url";
 
 // numeric -> number, int8 -> number, date -> plain string (YYYY-MM-DD)
 types.setTypeParser(1700, (v: string) => parseFloat(v));
@@ -14,18 +15,17 @@ const globalForDb = globalThis as typeof globalThis & {
 };
 
 function requireDatabaseUrl(): string {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = resolveDatabaseUrl();
   if (!databaseUrl) {
-    throw new Error("DATABASE_URL is required");
+    throw new Error("DATABASE_URL or POSTGRES_URL is required");
   }
   return databaseUrl;
 }
 
 function getPool(): Pool {
   if (!globalForDb.__arenaNextJsPostgresqlPool) {
-    globalForDb.__arenaNextJsPostgresqlPool = new Pool({
-      connectionString: requireDatabaseUrl(),
-    });
+    const url = requireDatabaseUrl();
+    globalForDb.__arenaNextJsPostgresqlPool = new Pool(poolConfigForUrl(url));
   }
   return globalForDb.__arenaNextJsPostgresqlPool;
 }

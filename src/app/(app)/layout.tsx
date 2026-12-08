@@ -14,7 +14,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   if (!isFrontendOnly() && user.role === "admin") void autoBackup();
   const allowed = MODS.filter((m) => canRead(user.role, m));
   return (
-    <Shell user={{ name: user.name, role: user.role }} allowed={allowed} biz={st.bizName || ""} preview={isFrontendOnly()}>
+    <Shell user={{ name: user.name, role: user.role }} allowed={allowed} biz={st.bizName || ""} preview={isFrontendOnly()} onVercel={!!process.env.VERCEL}>
       {children}
     </Shell>
   );

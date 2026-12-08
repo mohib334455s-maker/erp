@@ -3,16 +3,18 @@ import { resolve } from "path";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import { poolConfigForUrl, resolveDatabaseUrl } from "../src/lib/database-url";
 
 config({ path: resolve(process.cwd(), ".env") });
 
 async function main() {
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl();
   if (!url) {
-    console.error("DATABASE_URL is required");
+    console.error("DATABASE_URL or POSTGRES_URL is required");
     process.exit(1);
   }
-  const pool = new Pool({ connectionString: url });
+  process.env.DATABASE_URL = url;
+  const pool = new Pool(poolConfigForUrl(url));
   const db = drizzle(pool);
   await migrate(db, { migrationsFolder: resolve(process.cwd(), "drizzle") });
   await pool.end();

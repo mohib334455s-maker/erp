@@ -35,7 +35,11 @@ export async function startSession(userId: number) {
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 14);
   await db.insert(s.sessions).values({ id: sha(token), userId, expiresAt });
   (await cookies()).set("sid", token, {
-    httpOnly: true, sameSite: "lax", path: "/", expires: expiresAt, secure: process.env.COOKIE_SECURE === "true",
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    expires: expiresAt,
+    secure: process.env.COOKIE_SECURE === "true" || (!!process.env.VERCEL && process.env.COOKIE_SECURE !== "false"),
   });
 }
 export async function endSession() {

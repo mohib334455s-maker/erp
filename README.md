@@ -67,16 +67,10 @@ Set `DATABASE_URL` on the server (Vercel/Railway/VPS). Apply schema with `npm ru
 
 1. Import the GitHub repo `mohib334455s-maker/erp` (Framework: **Next.js**).
 2. Add a hosted PostgreSQL (e.g. [Neon](https://neon.tech), Supabase, or Vercel Postgres).
-3. In the Vercel project → **Settings → Environment Variables**, add:
-   - `DATABASE_URL` = your Postgres connection string (must be **SSL** for cloud hosts, e.g. `?sslmode=require`).
-   - Apply to **Production**, **Preview**, and **Development**.
-4. On your PC (once), with that same `DATABASE_URL` in `.env`:
-
-   ```bash
-   npm run db:setup
-   ```
-
-5. Redeploy on Vercel.
+3. **Postgres on Vercel:** Project → **Storage** → Create **Postgres** (or use Neon and paste the URL).
+4. **Environment variables:** The app reads **`DATABASE_URL`** or **`POSTGRES_URL`** (Vercel Postgres sets `POSTGRES_URL` automatically). Apply to **Production** and **Preview**.
+5. **Redeploy.** The `vercel-build` script runs migrations when a URL is present.
+6. Open **`/login`** on your live URL and complete **first-time setup** (business name + admin user). Optional demo: `npm run demo:reset` locally with the same URL in `.env`.
 
 The build no longer needs `DATABASE_URL` at compile time.
 

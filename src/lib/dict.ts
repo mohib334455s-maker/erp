@@ -11,7 +11,10 @@ export const DICT: Record<string, [string, string, string]> = {
   "quick.receipt": ["دریافت / پرداخت", "ترلاسه / تادیه", "Receipt / payment"], "quick.expense": ["مصرف جدید", "نوی لګښت", "New expense"], "quick.export": ["صادرات جدید", "نوی صادرات", "New export"],
   // common
   "common.all": ["همه", "ټول", "All"], "common.cancelDoc": ["لغو سند", "سند لغوه", "Cancel document"], "common.confirmCancel": ["این سند با ثبت سند معکوس لغو می‌شود. ادامه می‌دهید؟", "دا سند په معکوس سند ثبتولو لغوه کېږي. دوام ورکوئ؟", "This document will be cancelled through a reversing entry. Continue?"],
-  "preview.banner": ["حالت پیش‌نمایش — فقط ظاهر برنامه؛ برای ذخیرهٔ داده‌ها DATABASE_URL را در سرور تنظیم کنید.", "د کتنې حالت — یوازې بڼه؛ د معلوماتو ثبت لپاره DATABASE_URL په سرور کې وټاکئ.", "Preview mode — UI only; set DATABASE_URL on the server to save data."],
+  "preview.banner": ["حالت پیش‌نمایش — دیتابیس وصل نیست؛ ذخیره و ورود واقعی کار نمی‌کند.", "د کتنې حالت — ډیټابیس نښلولی نه دی.", "Preview mode — no database; saving and real login are disabled."],
+  "preview.vercelStep1": ["در Vercel پروژه → Storage → Create Database → Postgres (یا از Neon لینک بگیرید).", "په Vercel کې Storage → Postgres جوړ کړئ.", "Vercel project → Storage → Postgres (or link Neon)."],
+  "preview.vercelStep2": ["Settings → Environment Variables: اگر فقط POSTGRES_URL ساخته شد کافی است؛ یا DATABASE_URL را همان connection string بگذارید. Production + Preview را تیک بزنید.", "Environment Variables کې POSTGRES_URL یا DATABASE_URL وټاکئ.", "Add POSTGRES_URL or DATABASE_URL for Production and Preview."],
+  "preview.vercelStep3": ["Deployments → Redeploy. سپس /login را باز کنید و راه‌اندازی اولیه (نام تجارت و کاربر ادمین) را تکمیل کنید.", "Redeploy و /login کې لومړنی تنظیم.", "Redeploy, then open /login for first-time setup."],
   "common.edit": ["ویرایش", "سمول", "Edit"],
   "common.delete": ["حذف", "ړنګول", "Delete"],
   "common.confirmDelete": ["این مورد از لیست حذف می‌شود (غیرفعال). ادامه می‌دهید؟", "دا توکی له لیست څخه لرې کېږي (غیرفعال). دوام ورکوئ؟", "This item will be removed (deactivated). Continue?"],

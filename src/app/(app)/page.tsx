@@ -60,9 +60,9 @@ export default async function Dashboard() {
       <PageHeader title={t("nav.dashboard")} />
 
       <WelcomeHero name={user.name} dateLabel={dateLabel}>
-        <Link href="/sales?add=1" className="btn btn-sm btn-primary gap-1.5"><Plus size={15} fill="currentColor" strokeWidth={0} /> {t("quick.sale")}</Link>
-        <Link href="/purchases?add=1" className="btn btn-sm gap-1.5"><Plus size={14} fill="currentColor" strokeWidth={0} /> {t("quick.purchase")}</Link>
-        <Link href="/exchange" className="btn btn-sm gap-1.5"><ArrowLeftRight size={15} fill="currentColor" strokeWidth={0} /> {t("nav.exchange")}</Link>
+        <Link href="/sales?add=1" className="btn btn-sm btn-primary gap-1.5"><Plus size={15} strokeWidth={2.25} /> {t("quick.sale")}</Link>
+        <Link href="/purchases?add=1" className="btn btn-sm gap-1.5"><Plus size={14} strokeWidth={2.25} /> {t("quick.purchase")}</Link>
+        <Link href="/exchange" className="btn btn-sm gap-1.5"><ArrowLeftRight size={15} strokeWidth={2} /> {t("nav.exchange")}</Link>
       </WelcomeHero>
 
       <DashboardHub allowed={allowed} />
