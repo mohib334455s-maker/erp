@@ -1,11 +1,11 @@
 import { execSync } from "node:child_process";
 import { config } from "dotenv";
 import { resolve } from "path";
-import { resolveDatabaseUrl } from "../src/lib/database-url";
+import { resolveMigrateDatabaseUrl, resolveDatabaseUrl } from "../src/lib/database-url";
 
 config({ path: resolve(process.cwd(), ".env") });
 
-const url = resolveDatabaseUrl();
+const url = resolveMigrateDatabaseUrl() ?? resolveDatabaseUrl();
 if (url) {
   process.env.DATABASE_URL = url;
   console.log("vercel-build: DATABASE_URL resolved — running migrations");

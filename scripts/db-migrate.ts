@@ -3,12 +3,12 @@ import { resolve } from "path";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import { poolConfigForUrl, resolveDatabaseUrl } from "../src/lib/database-url";
+import { poolConfigForUrl, resolveMigrateDatabaseUrl } from "../src/lib/database-url";
 
 config({ path: resolve(process.cwd(), ".env") });
 
 async function main() {
-  const url = resolveDatabaseUrl();
+  const url = resolveMigrateDatabaseUrl();
   if (!url) {
     console.error("DATABASE_URL or POSTGRES_URL is required");
     process.exit(1);
